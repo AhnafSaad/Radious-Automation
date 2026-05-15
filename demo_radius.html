@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Radius Server Simulation</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f4f7f6; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            width: 380px; 
+            text-align: center;
+        }
+        h2 { 
+            color: #2c3e50; 
+            margin-bottom: 20px; 
+            border-bottom: 3px solid #3498db; 
+            padding-bottom: 10px; 
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 15px;
+        }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+        button:hover { 
+            background: #2980b9; 
+        }
+        #res { 
+            margin-top: 20px; 
+            padding: 10px;
+            background: #e8f6ef;
+            border-radius: 6px;
+            color: #27ae60; 
+            font-weight: bold; 
+            font-size: 18px;
+            min-height: 25px;
+            border: 1px dashed #27ae60;
+            display: none; /* শুরুতে লুকানো থাকবে */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Radius - Create Token</h2>
+        
+        <div class="input-group">
+            <label>Client ID</label>
+            <input type="text" id="client_id" placeholder="ID auto-filling...">
+        </div>
+
+        <div class="input-group">
+            <label>Client Email</label>
+            <input type="text" id="client_email" placeholder="Email auto-filling...">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="client_phone" placeholder="Phone auto-filling...">
+        </div>
+
+        <button id="generate_btn" onclick="generateToken()">Generate & Push</button>
+        
+        <p id="res"></p>
+    </div>
+
+    <script>
+        function generateToken() {
+            const resultDiv = document.getElementById('res');
+            const token = 'RAD-' + Math.floor(Math.random() * 90000 + 10000);
+            resultDiv.innerText = 'Token: ' + token;
+            resultDiv.style.display = 'block';
+            
+            // ডেমোর জন্য অ্যালার্ট
+            setTimeout(() => {
+                alert('Success! Token ' + token + ' has been pushed to Ticket Server.');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
